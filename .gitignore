@@ -1,0 +1,31 @@
+# Node modules
+node_modules/
+
+# Compiled JavaScript
+*.js
+
+# TypeScript cache
+.ts-node/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/settings.json
+
+# Environment files
+.env
+
+# Coverage
+coverage/
+
+# Playwright Reports
+playwright-report/
+test-results/
+
+# npm logs
+npm-debug.log*
