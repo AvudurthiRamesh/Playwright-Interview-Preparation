@@ -44,17 +44,17 @@ Here's the structure to remember (instead of memorizing sentences)
 	Automation
 	Enterprise applications
 
-#################################################################################################
+################################################################################
 WHY ARE YOU CHANGING YOUR JOB?
 
 Over the past few years, I've successfully delivered my responsibilities across multiple enterprise applications. Currently, my project is in a ramp-down phase, so I'm looking for an opportunity where I can continue growing technically, leverage my expertise in Playwright automation, API testing, and AI-assisted Quality Engineering, and contribute to building scalable, high-quality enterprise applications
-#################################################################################################
+###############################################################################
 Why do you want to join Chubb/any other company?
 
 After going through the job description, I found that the role aligns very well with my experience in Playwright automation, manual testing, API testing, SQL, and AI-assisted Quality Engineering. I enjoy working on challenging enterprise applications, and this role provides an opportunity to contribute using my existing technical expertise while continuing to grow in modern Quality Engineering practices.
 
 Additionally, I've worked extensively in HCM, Tax, and E-commerce domains. Joining Chubb would give me the opportunity to expand my domain knowledge into the Insurance industry, particularly Property & Casualty Insurance. I believe my strong technical foundation will help me contribute quickly while also learning the business domain
-#################################################################################################
+#################################################################################
 Why should we hire you over other candidates?
 
 "I believe my combination of technical breadth and adaptability makes me a strong fit for this role. Over the past 10 years, I've worked across multiple areas of Quality Engineering, including Functional Testing, API Testing, Performance Testing, ETL Testing, and Playwright Automation.
@@ -63,7 +63,7 @@ One of my key strengths is that I can quickly adapt to changing project requirem
 
 In addition to my technical expertise, I actively leverage AI tools to improve productivity by accelerating test case creation, automation development, and documentation. I enjoy learning new technologies and business domains, and I believe my ability to contribute across multiple testing disciplines would allow me to add value to your team from day one.
 
-#################################################################################################
+#################################################################################
 What are your biggest strengths?
 
 I believe I have three key strengths.
@@ -73,7 +73,7 @@ First is my versatility in Quality Engineering. Over the last 10 years, I've wor
 Second is collaboration. I enjoy working closely with developers, business analysts, product owners, and other cross-functional teams. I believe strong communication and teamwork are essential for delivering high-quality software, and I've always maintained positive working relationships across teams.
 
 Third is my continuous learning mindset. I genuinely believe that knowledge can come from anyone. Whether it's a senior architect or a junior engineer, if someone has expertise in a particular area, I'm always willing to learn. That mindset has helped me continuously improve my technical skills and stay current with modern technologies like Playwright and AI-assisted Quality Engineering.
-#################################################################################################
+#################################################################################
 
 Tell me about your biggest achievement in your career.
 
@@ -87,14 +87,14 @@ The automation was successfully implemented across multiple applications, signif
 
 One of my significant contributions was leading the remediation of hundreds of security vulnerabilities across multiple enterprise applications. Following dependency upgrades, I worked closely with development teams to analyze compatibility issues, validate application functionality, execute comprehensive regression testing, and ensure that the upgraded components did not introduce any functional or performance regressions. This helped improve the overall security posture of our applications while maintaining application stability.
 
-#################################################################################################
+#################################################################################
 What is your biggest weakness?
 
 One area I've been working on is taking on too many responsibilities. Since I enjoy learning and contributing across different areas, I've often accepted additional work, such as handling performance testing while simultaneously supporting automation or other testing activities. While I was able to deliver, I realized that consistently taking on too much isn't always sustainable.
 
 Over time, I've learned to prioritize tasks based on business impact, discuss timelines with stakeholders, and communicate proactively whenever multiple high-priority activities arise. This has helped me maintain quality while managing my workload more effectively
 
-#################################################################################################
+#################################################################################
 Tell me about a time you had a disagreement with a developer. How did you handle it
 
 One situation that stands out involved an intermittent HTTP 502 error that I discovered while automating an enterprise application. The issue occurred only with certain user credentials and only on specific pages, making it difficult to reproduce consistently.
@@ -104,7 +104,7 @@ When I initially reported the issue, the developers couldn't reproduce it becaus
 Once I shared this information, the developers were able to reproduce the issue, identify the root cause, and implement a fix. After the fix, I performed regression testing to verify that the issue was resolved.
 
 This experience reinforced the importance of using evidence-based communication and collaborating with developers to solve problems rather than debating whether an issue exists.
-#################################################################################################
+#################################################################################
 Tell me about a production issue that you handled
 
 One production issue that I'm particularly proud of involved a tax calculation defect in one of our Tax applications. During Stage testing, the tax calculation was working correctly, and after completing all validations, the release was deployed to Production.
@@ -118,23 +118,23 @@ Since the application logic hadn't changed, I suspected an environment or config
 After the development team updated that configuration, I performed regression testing, confirmed that the tax calculations matched the expected results, and verified that the issue was completely resolved.
 
 This experience reinforced the importance of systematic root cause analysis, database validation, and close collaboration with development teams during production support."
-#################################################################################################
+#################################################################################
 Have you ever missed a project deadline?
 
 Fortunately, I haven't missed any committed project deadlines. There were situations where multiple high-priority activities came in simultaneously, such as performance testing and automation work. In those cases, I proactively discussed priorities with stakeholders, estimated the effort, and communicated timelines clearly. If I anticipated any risk, I informed the team early so we could adjust priorities or seek support. I believe transparent communication is the key to meeting commitments.
 
-#################################################################################################
+#################################################################################
 
 How do you handle pressure or tight deadlines?
 
 In Quality Engineering, working under pressure is quite common, especially when supporting multiple applications and release cycles. My approach is to first understand the business priority, break the work into manageable tasks, estimate the effort, and communicate clearly with stakeholders. I avoid rushing because quality is equally important as speed. If multiple critical tasks come in, I prioritize based on business impact and keep everyone informed about progress. This approach has helped me consistently deliver quality work even during demanding release cycles.
 
-#################################################################################################
+#################################################################################
 
 Have you mentored junior team members?
 Yes. Although I haven't been in a formal people management role, I've regularly supported junior team members by helping them understand business flows, reviewing test cases, assisting with Playwright automation, SQL queries, API testing, and sharing best practices. I enjoy knowledge sharing because it strengthens the overall team and also helps me reinforce my own understanding.
 
-#################################################################################################
+#################################################################################
 
 Where do you see yourself in five years?
 Over the next five years, I see myself growing into a technical leadership role in Quality Engineering. I want to deepen my expertise in Playwright automation, AI-driven testing, cloud technologies, CI/CD, and modern Quality Engineering practices. I also want to mentor other engineers and contribute to building scalable automation frameworks and improving software quality across the organization.
