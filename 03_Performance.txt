@@ -1,0 +1,519 @@
+Q : Walk me through your complete performance testing approach from requirement gathering until the final report.
+
+A : I begin by understanding the non-functional requirements, including the application architecture, business-critical user journeys, expected concurrent users, response time SLAs, throughput expectations, and success criteria. I also verify that the test environment is stable and representative of production. Based on these requirements, I prepare a performance test strategy document covering workload modelling, tool selection, protocol, entry and exit criteria, and the overall execution approach. Once the strategy is reviewed and approved, I develop performance scripts with appropriate parameterization and correlation, validate them individually, and integrate them into realistic workload scenarios. During execution, I monitor application and infrastructure metrics such as CPU, memory, disk, database, and application performance using tools like PerfMon, Grafana, Splunk, or AppInsights. After execution, I analyze response times alongside server metrics to identify bottlenecks, prepare a detailed report with observations and recommendations, and finally revalidate the application after performance improvements are implemented.
+
+----------------------------------------------------------------------------------------
+Q : What does your performance report contain?
+
+A : Executive Summary
+
+↓
+
+Test Objective
+
+↓
+
+Test Environment
+
+↓
+
+Workload Model
+
+↓
+
+Business Scenarios
+
+↓
+
+Transaction Response Times
+
+↓
+
+90th & 95th/99th Percentiles
+
+↓
+
+Throughput
+
+↓
+
+Hits/sec
+
+↓
+
+Errors
+
+↓
+
+CPU
+
+↓
+
+Memory
+
+↓
+
+Disk
+
+↓
+
+Network
+
+↓
+
+Database Metrics
+
+↓
+
+Graphs
+
+↓
+
+Bottleneck Analysis
+
+↓
+
+Recommendations
+
+↓
+
+Conclusion
+
+----------------------------------------------------------------------------------------
+
+Q : Suppose your load test shows that response times suddenly increase from 2 seconds to 18 seconds after 600 virtual users.
+
+A : "Since the application performs well until 600 virtual users and then response time suddenly increases, my first assumption is that a resource has reached its capacity or there is a bottleneck introduced at that load level. I would investigate systematically instead of guessing."
+
+Then continue with your investigation.
+
+Step 1 – Check Application Errors
+HTTP 500
+HTTP 503
+Connection Timeout
+Socket Exceptions
+Application Exceptions
+If errors start appearing exactly at 600 users, that's a strong clue.
+
+Step 2 – Check Server Resources
+Exactly as you said:
+CPU utilization
+Memory utilization
+Disk I/O
+Network utilization
+For example:
+CPU = 98% → CPU bottleneck.
+Memory = 95% with heavy GC → Memory bottleneck.
+Disk queue increasing → Storage bottleneck.
+
+Step 3 – Check Database
+Many performance issues originate here.
+I'd check:
+Slow-running queries
+Blocking
+Deadlocks
+Connection pool exhaustion
+Long-running stored procedures
+Since you've worked with SQL Profiler, you can mention:
+"I would use SQL Profiler or execution plans to identify slow queries."
+That will definitely impress the interviewer.
+
+Step 4 – Application Logs
+Look for:
+Exceptions
+Thread pool exhaustion
+Connection pool limits
+Authentication failures
+External API timeouts
+
+Step 5 – Compare Throughput
+
+"I would compare throughput and response time. If response time increases while throughput stops increasing or starts dropping, it usually indicates the system has reached its capacity."
+
+That's more technically accurate.
+
+----------------------------------------------------------------------------------------
+
+Q : CPU is only 25%, but response time increased from 2 seconds to 18 seconds. Why?
+
+Suppose:
+
+CPU = 30%
+Memory = 40%
+Disk = Normal
+Network = Normal
+Response Time = 18 sec
+
+A :The issue is probably not infrastructure.
+
+I'd investigate:
+
+Database
+External APIs
+Application code
+Thread pools
+Connection pools
+"Low CPU utilization doesn't necessarily mean the application is healthy. The delay could be caused by database locking, slow SQL queries, connection pool exhaustion, thread contention, network latency, or waiting for a downstream service. That's why I correlate response times with application logs, database metrics, and infrastructure metrics before identifying the root cause."
+
+----------------------------------------------------------------------------------------
+Q : What is the difference between Load Testing, Stress Testing, Spike Testing, Volume Testing, Endurance (Soak) Testing, and Scalability Testing?
+
+A : Load Testing : 
+Verify application behavior under expected/normal user load. Client expects 1,000 concurrent users. Test with around 1,000 users and verify SLAs.
+
+Stress Testing :
+Determine the breaking point by increasing load beyond expected capacity. Increase users from 1,000 → 2,000 → 3,000 until the application slows down or crashes.
+
+Spike Testing : 
+Check how the application handles a sudden increase or decrease in load. Users jump from 100 to 2,000 within a few seconds (e.g., ticket booking opens).
+
+Volume Testing : 
+Validate performance with a large amount of data rather than many users. Database grows to 100 million records and you verify search/report performance.
+
+Endurance (Soak) Testing : 
+Verify stability over a long duration to detect memory leaks or resource exhaustion. Run 500 users continuously for 24–48 hours and monitor CPU, memory, and response times.
+
+Scalability Testing : 
+Verify whether the application scales efficiently as load or infrastructure increases. Increase users from 500 → 1,000 → 2,000 while adding application servers and observe whether performance scales proportionally.
+
+Easy Interview Trick
+If the interviewer asks quickly:
+Load Testing → Expected load
+Stress Testing → Beyond expected load
+Spike Testing → Sudden load change
+Volume Testing → Large data volume
+Endurance Testing → Long duration
+Scalability Testing → Growth with increasing load/resources
+
+----------------------------------------------------------------------------------------
+
+Q : Which of these have you actually performed?
+
+A : "I have primarily worked on Load Testing and Benchmark Testing. Depending on project requirements, I have also performed Stress Testing to identify the application's breaking point. Although I understand Spike, Volume, Endurance, and Scalability Testing, my hands-on project work has mainly focused on validating application performance under expected and gradually increasing workloads."
+
+----------------------------------------------------------------------------------------
+ Q : What is the difference between Concurrent Users and Total Users?
+
+A : 
+| Concurrent Users                                           | Total Users                                                       |
+| ---------------------------------------------------------- | ----------------------------------------------------------------- |
+| Users actively using the application **at the same time**. | Total number of registered or potential users of the application. |
+| Used for workload modelling.                               | Used for business estimation.                                     |
+| Example: 500 users logged in simultaneously.               | Example: 50,000 registered users.                                 |
+
+Example
+
+Suppose an e-commerce application has:
+
+Total Registered Users = 1,00,000
+Daily Active Users = 20,000
+Peak Concurrent Users = 2,000
+
+In performance testing:
+
+You don't simulate 1,00,000 users.
+You simulate 2,000 concurrent users because they represent the maximum simultaneous load on the application.
+
+----------------------------------------------------------------------------------------
+
+Q : The client says there are 50,000 users. Will you simulate 50,000 virtual users?
+A : No. I would first understand the expected concurrent users rather than the total registered users. Performance tests are designed based on concurrent user load, workload distribution, business transactions, and expected peak traffic, not the total user base.
+
+Real Example
+
+Think about Gmail.
+
+Registered Users = Millions
+Users logged in simultaneously = Only a fraction
+
+Performance testing focuses on the simultaneous (concurrent) users, not everyone who has an account.
+----------------------------------------------------------------------------------------
+Q: What is the difference between Think Time and Pacing?
+A: 
+
+| Think Time                                             | Pacing                                                           |
+| ------------------------------------------------------ | ---------------------------------------------------------------- |
+| Time a virtual user waits **between business actions** | Time a virtual user waits **before starting the next iteration** |
+| Simulates human behavior                               | Controls the load on the server                                  |
+| Happens **inside** the script                          | Happens **after** the script completes                           |
+| Recorded during script recording (can be modified)     | Configured in Runtime Settings                                   |
+| Used to simulate user reading or typing                | Used to control the request rate                                 |
+
+----------------------------------------------------------------------------------------
+Q : Suppose a client doesn't know how many users the application should support. How would you determine the application's capacity?
+A : "If the client doesn't know the expected user capacity, I first ensure the application is functionally stable and establish baseline response times for critical business transactions. I validate the application's behavior manually, including cache and no-cache scenarios, to ensure there are no obvious performance issues before applying load. Once the application is stable, I perform benchmark testing by starting with a small number of virtual users, such as 50 or 100, and gradually increase the load in controlled increments while monitoring response times, throughput, error rates, CPU, memory, and database metrics. I continue increasing the load until response times exceed SLA, error rates increase, or server resources become saturated. That point becomes the application's practical capacity or breaking point. I then perform additional validation around that load to establish a reliable baseline for future performance comparisons.
+
+----------------------------------------------------------------------------------------
+                                    SCENARIO BASED QUESTIONS
+
+Scenario 1
+
+During a load test with 500 virtual users, everything is normal.
+At 600 users, response time jumps from 2 seconds to 18 seconds.
+
+CPU = 30%
+Memory = 40%
+Disk = Normal
+Network = Normal
+What will you investigate next?
+
+Since the application performs well up to 600 users, I would first identify what changes at that load level. Because infrastructure metrics such as CPU, memory, disk, and network are normal, I would investigate the application and database layers. I would check application logs for exceptions, thread pool or connection pool exhaustion, and verify whether any external service calls are taking longer than expected. On the database side, I would analyze slow-running queries, blocking, deadlocks, and long-running stored procedures using SQL Profiler or execution plans. I would also compare throughput, response time, and error trends to determine whether the system has reached a software bottleneck rather than a hardware limitation. My objective is to identify the root cause before recommending any performance improvements.
+----------------------------------------------------------------------------------------
+Scenario 2
+
+CPU utilization is 98%, Memory is 35%, and response time is increasing. What conclusions can you draw?
+
+A CPU utilization of 98% indicates that the server is CPU-bound. The application is consuming almost all available processing power, which explains the increase in response time. I would identify which process is consuming the CPU, review application logs, analyze expensive business transactions, and work with developers to optimize the application code. If the application is already optimized, I would recommend scaling the infrastructure or adding additional application server.
+
+----------------------------------------------------------------------------------------
+Scenario 3
+Question
+
+Memory utilization keeps increasing during an 8-hour endurance test. CPU is stable. Response time slowly increases. What do you suspect?
+
+This behavior is typical of a memory leak or resource leak. Since memory usage continuously increases while CPU remains stable, I would suspect that objects or resources are not being released properly. I would review JVM garbage collection logs if it's a Java application, application logs, and memory dumps, and work with the development team to identify the source of the leak.
+
+----------------------------------------------------------------------------------------
+Scenario 4
+Question
+
+Database CPU is 95%, Application Server CPU is 20%, Web Server CPU is 15%. Where is the bottleneck?
+
+The bottleneck is most likely at the database layer. High database CPU with low utilization on the web and application servers indicates that requests are waiting on database processing. I would analyze slow SQL queries, blocking sessions, indexes, stored procedures, execution plans, and connection pool usage to identify the root cause.
+
+----------------------------------------------------------------------------------------
+
+Scenario 5
+Question
+
+Only the Login transaction is taking 15 seconds. All other transactions respond in 2 seconds. How would you investigate?
+
+Since only the Login transaction is affected, I would focus my investigation on the authentication flow rather than the entire application. I would analyze login API response times, authentication service logs, database queries executed during login, LDAP or Active Directory integration if applicable, token generation, and any external identity providers. I would also compare the login transaction with other successful transactions to isolate the delay.
+
+----------------------------------------------------------------------------------------
+
+Scenario 6
+Question
+
+Throughput is increasing, but response time is also increasing. Is this acceptable?
+
+"Not necessarily. Increasing throughput generally indicates that the application is processing more requests, which is expected as load increases. However, if response time increases beyond the agreed SLA, it indicates that the application is becoming overloaded. I would evaluate both throughput and response time together to determine whether the system is still operating within acceptable performance limits."
+
+----------------------------------------------------------------------------------------
+Scenario 7
+Question
+
+Error rate suddenly increases from 0% to 15% after 800 users. What do you check first?
+
+My first step is to identify the type of errors occurring. I would review HTTP status codes, application exceptions, timeout errors, connection failures, and server logs. I would then correlate these errors with infrastructure metrics, database metrics, and application logs to determine whether the failures are caused by resource exhaustion, application defects, or downstream service issues.
+
+----------------------------------------------------------------------------------------
+Scenario 8
+Question
+
+Development team says it's a database issue. DBA says the database is fine. How do you identify the actual bottleneck?
+
+I would rely on performance data rather than assumptions. I would correlate application response times with infrastructure metrics, application logs, database performance metrics, and SQL execution statistics. By comparing these metrics during the same time window, I can identify where requests are spending most of their time and provide evidence to determine the actual bottleneck.
+
+----------------------------------------------------------------------------------------
+Scenario 9
+Question
+
+CPU never crossed 50%, but users complain the application is slow. Why?
+
+Low CPU utilization does not always indicate good performance. The delay could be caused by slow database queries, network latency, thread or connection pool exhaustion, external API dependencies, locking, or application-level waits. That's why I always correlate response time with application, database, and infrastructure metrics before concluding where the bottleneck exists.
+
+----------------------------------------------------------------------------------------
+Scenario 10
+Question
+
+CPU reduced from 90% to 50% after tuning, but response time improved only from 12 seconds to 11 seconds. Why?
+
+Reducing CPU utilization alone doesn't guarantee a significant response time improvement. The original bottleneck may have shifted to another layer, such as the database, external services, or application logic. I would perform another round of analysis to determine whether a different bottleneck is now limiting performance.
+
+----------------------------------------------------------------------------------------
+                                        GARBAGE COLLECTION (GC)
+
+What is Garbage Collection?
+
+Garbage Collection is an automatic memory management mechanism in Java. It identifies objects that are no longer referenced by the application and reclaims the memory occupied by those objects. This helps prevent memory leaks and keeps the JVM running efficiently.
+
+JVM Memory Structure (High-Level)
+
+                JVM Heap
+
+        -----------------------
+        |     Young Gen       |
+        |                     |
+        |  Eden               |
+        |  Survivor S0         |
+        |  Survivor S1         |
+        -----------------------
+                   |
+                   |
+          Minor Garbage Collection
+                   |
+        -----------------------
+        |      Old Gen         |
+        -----------------------
+                   |
+          Major / Full GC
+
+Young Generation:
+Newly created objects are placed here.
+
+Example:
+
+HTTP Request objects
+Temporary Strings
+Session Objects
+Local variables
+Most objects die here.
+
+GC performed here is called:      
+    Minor GC
+    Characteristics:
+        Fast
+        Frequent
+        Small pause
+
+Old Generation
+Objects that survive multiple Minor GCs are promoted here.
+
+Examples:
+
+User Sessions
+Cached Objects
+Long-lived Business Objects
+
+GC performed here is:
+    Major GC / Full GC
+    Characteristics:
+        Slower
+        Longer application pause
+        Higher impact on response time
+
+Minor GC vs Major GC
+| Minor GC                | Major / Full GC       |
+| ----------------------- | --------------------- |
+| Cleans Young Generation | Cleans Old Generation |
+| Fast                    | Slow                  |
+| Frequent                | Less Frequent         |
+| Small pause             | Longer pause          |
+| Low impact              | High impact           |
+
+Performance Engineers usually review:
+GC logs
+Grafana dashboards
+AppDynamics
+Dynatrace
+AppInsights
+
+What is a Memory Leak?
+
+A memory leak occurs when objects that are no longer required remain referenced and cannot be reclaimed by the Garbage Collector. As a result, heap memory usage continues to increase over time, eventually leading to frequent Full GCs, OutOfMemoryError, or application crashes.
+
+----------------------------------------------------------------------------------------
+FREQUENTLY ASKED QUESTIONS IN PT INTERVIEWS
+
+what is latency and how do you calculate?
+
+Latency is the time taken for a request to travel from the client to the server before the server starts processing it.
+
+Latency is the delay between sending a request and the server beginning to respond. It represents the communication delay caused by the network, routing, firewalls, proxies, or other infrastructure components. Lower latency generally results in a faster user experience.
+
+Response Time = Latency + Processing Time + Response Transfer Time
+
+Client
+   |
+   |-------- 100 ms -------->|   (Latency)
+   |
+Server receives request
+
+Server processes request
+
+Processing Time = 800 ms
+
+Server sends response
+
+Network Back = 100 ms
+
+Total Response Time = 100 + 800 + 100
+
+= 1000 ms
+----------------------------------------------------------------------------------------
+
+response times are 10,16,13,7,1,5,12,9,25,56 then what is the 90th percentile response time ?
+
+Given Response Times
+10, 16, 13, 7, 1, 5, 12, 9, 25, 56
+Step 1: Sort the values
+1, 5, 7, 9, 10, 12, 13, 16, 25, 56
+Step 2: Find the 90th percentile position
+Position = 90% × Number of observations
+         = 0.9 × 10
+         = 9
+----------------------------------------------------------------------------------------
+execute 100 users load test for 1hr duration calculate pacing and thinktime
+
+Given
+Users = 100
+Test Duration = 1 hour (3600 sec)
+
+Pacing = (Test Duration / Number of Iterations per User)
+         - (Transaction Time + Think Time)
+
+Example 1
+Suppose:
+
+Duration = 3600 sec
+Each user executes 30 iterations
+Average transaction execution time = 20 sec
+Think Time = 10 sec
+Step 1
+
+Time available per iteration
+
+3600 / 30 = 120 sec
+Step 2
+Pacing = 120 - (20 + 10)
+Pacing = 90 sec
+
+
+----------------------------------------------------------------------------------------
+
+left boundary is dynamic and right boundary static, in this case how will you correlate the dynamic value.
+
+If the left boundary is dynamic, I first try to identify another stable boundary surrounding the required value. If no stable boundary exists, I use regular expressions, JSON/XML extractors, or occurrence-based extraction depending on the response format. My goal is to make the correlation robust and maintainable rather than depending on dynamic text.
+
+----------------------------------------------------------------------------------------
+
+what if BOTH Left Boundary and Right Boundary are dynamic?
+
+If both boundaries are dynamic, boundary-based correlation is no longer reliable. I would switch to regex-based extraction, JSON/XML path extraction, or another unique identifier in the response. If necessary, I would analyze the complete response with developers to identify a stable extraction strategy
+
+----------------------------------------------------------------------------------------
+
+For a particular transaction, response times are high and request timeouts are coming, what is your approach?
+
+Since the issue is limited to a specific transaction, I would first isolate that transaction instead of assuming the entire application has a performance problem. I would verify whether the issue is reproducible under load as well as manually. Next, I would review the transaction response time trend, timeout errors, and server logs to determine where the delay is occurring. I would then correlate application metrics, infrastructure metrics, and database metrics during the same time window. I would specifically check for slow SQL queries, blocking, deadlocks, connection pool exhaustion, thread pool utilization, external API response times, and application exceptions. If infrastructure resources such as CPU, memory, disk, and network are healthy, I would focus on application code or database optimization. Based on the findings, I would identify the bottleneck and work with the respective team to resolve it before revalidating the transaction.
+
+----------------------------------------------------------------------------------------
+
+First Iteration is passing and from second iteration test is failing what could be the issue?
+
+If the first iteration passes and subsequent iterations fail, my first suspicion is that some dynamic data or application state is not being handled correctly. I would verify whether all dynamic values are properly correlated, whether parameterization is configured correctly, whether session IDs, authentication tokens, cookies, and CSRF tokens are refreshed for every iteration, and whether the application requires cleanup or logout before starting the next iteration. I would also compare the first and second iteration requests using replay logs or tools like Fiddler to identify where the request starts differing.
+
+----------------------------------------------------------------------------------------
+
+You developed the API in Postman, and it works successfully. But after importing or creating the same API in JMeter, the requests are failing. What would be your approach?
+
+I would first confirm that the JMeter request is exactly matching the successful Postman request. I would compare the HTTP method, URL, query parameters, request body, headers, authentication mechanism, cookies, and content type. If those are identical, I would compare the actual requests using Postman Console, JMeter View Results Tree, or Fiddler to identify any differences. I would also verify whether dynamic values such as authentication tokens, session IDs, or CSRF tokens are being extracted and passed correctly in JMeter. Finally, I would review the response codes and server logs to determine the exact reason for the failure before making any changes.
+
+----------------------------------------------------------------------------------------
+
+I have a business flow, where I need to capture all the resources including images, gifs etc, when i am checking the response times in developer tool, I am getting 3sec where as in jmeter I am getting 20sec, what could be the issue?
+
+I would not immediately conclude that JMeter is incorrect. My first step would be to understand whether the browser and JMeter are executing the same workload. Browsers automatically download static resources such as JavaScript, CSS, images, fonts, and GIFs in parallel, whereas JMeter only executes the requests that have been scripted. I would compare the requests captured in Chrome DevTools and JMeter, verify whether embedded resources are being downloaded, check cache behavior, redirects, authentication, think time, redirects, and connection reuse. I would also compare the individual transaction timings to identify where the additional delay is occurring.
+
+----------------------------------------------------------------------------------------

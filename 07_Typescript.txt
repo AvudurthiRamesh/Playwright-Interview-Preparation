@@ -1,0 +1,185 @@
+1. Array Methods
+---------------------------
+
+| Method          | Description                        | Example                     |
+| --------------- | ---------------------------------- | --------------------------- |
+| `push()`        | Adds element(s) to the end         | `[1,2].push(3)` → `[1,2,3]` |
+| `pop()`         | Removes last element               | `[1,2,3].pop()` → `3`       |
+| `shift()`       | Removes first element              | `[1,2,3].shift()` → `1`     |
+| `unshift()`     | Adds element(s) to the beginning   | `[2,3].unshift(1)`          |
+| `length`        | Returns array size                 | `arr.length`                |
+| `includes()`    | Checks if element exists           | `arr.includes(2)`           |
+| `indexOf()`     | Returns first matching index       | `arr.indexOf(5)`            |
+| `lastIndexOf()` | Returns last matching index        | `arr.lastIndexOf(5)`        |
+| `find()`        | Returns first matching element     | `users.find(u => u.id==1)`  |
+| `findIndex()`   | Returns first matching index       | `arr.findIndex(x=>x>10)`    |
+| `filter()`      | Returns matching elements          | `arr.filter(x=>x>5)`        |
+| `map()`         | Transforms every element           | `arr.map(x=>x*2)`           |
+| `reduce()`      | Combines values into one           | `arr.reduce((a,b)=>a+b,0)`  |
+| `forEach()`     | Executes function for each element | `arr.forEach(...)`          |
+| `some()`        | True if any element matches        | `arr.some(x=>x>5)`          |
+| `every()`       | True if all elements match         | `arr.every(x=>x>0)`         |
+| `sort()`        | Sorts array                        | `arr.sort()`                |
+| `reverse()`     | Reverses array                     | `arr.reverse()`             |
+| `slice()`       | Returns portion of array           | `arr.slice(1,3)`            |
+| `splice()`      | Adds/removes elements              | `arr.splice(2,1)`           |
+| `concat()`      | Merges arrays                      | `a.concat(b)`               |
+| `join()`        | Converts array to string           | `arr.join(",")`             |
+
+----------------------------------------------------------------------------------------
+
+2. String Methods
+
+| Method          | Description                             |
+| --------------- | --------------------------------------- |
+| `length`        | Returns string length                   |
+| `charAt()`      | Character at index                      |
+| `at()`          | Character using positive/negative index |
+| `includes()`    | Checks substring                        |
+| `indexOf()`     | First occurrence                        |
+| `lastIndexOf()` | Last occurrence                         |
+| `startsWith()`  | Starts with text                        |
+| `endsWith()`    | Ends with text                          |
+| `substring()`   | Extract part                            |
+| `slice()`       | Extract part (supports negative index)  |
+| `replace()`     | Replace first occurrence                |
+| `replaceAll()`  | Replace all occurrences                 |
+| `split()`       | Convert string to array                 |
+| `trim()`        | Remove leading/trailing spaces          |
+| `trimStart()`   | Remove leading spaces                   |
+| `trimEnd()`     | Remove trailing spaces                  |
+| `toUpperCase()` | Uppercase                               |
+| `toLowerCase()` | Lowercase                               |
+| `repeat()`      | Repeat string                           |
+
+----------------------------------------------------------------------------------------
+3. Object Methods
+
+| Method             | Description             |
+| ------------------ | ----------------------- |
+| `Object.keys()`    | Returns keys            |
+| `Object.values()`  | Returns values          |
+| `Object.entries()` | Returns key-value pairs |
+| `Object.assign()`  | Copies objects          |
+| `hasOwnProperty()` | Checks property exists  |
+
+----------------------------------------------------------------------------------------
+
+4. Set Methods
+| Method     | Description        |
+| ---------- | ------------------ |
+| `add()`    | Add value          |
+| `delete()` | Remove value       |
+| `has()`    | Check existence    |
+| `clear()`  | Remove all         |
+| `size`     | Number of elements |
+
+----------------------------------------------------------------------------------------
+
+5. Map Methods
+
+| Method     | Description       |
+| ---------- | ----------------- |
+| `set()`    | Add key-value     |
+| `get()`    | Get value         |
+| `has()`    | Check key         |
+| `delete()` | Remove key        |
+| `clear()`  | Remove all        |
+| `size`     | Number of entries |
+
+----------------------------------------------------------------------------------------
+
+6. Promise Methods
+
+| Method                 | Description                     |
+| ---------------------- | ------------------------------- |
+| `then()`               | Executes on success             |
+| `catch()`              | Executes on failure             |
+| `finally()`            | Executes always                 |
+| `Promise.all()`        | Waits for all promises          |
+| `Promise.race()`       | First completed promise         |
+| `Promise.any()`        | First successful promise        |
+| `Promise.allSettled()` | Waits for all (success/failure) |
+
+----------------------------------------------------------------------------------------
+
+7. Math Methods
+
+| Method          | Description     |
+| --------------- | --------------- |
+| `Math.max()`    | Largest number  |
+| `Math.min()`    | Smallest number |
+| `Math.floor()`  | Round down      |
+| `Math.ceil()`   | Round up        |
+| `Math.round()`  | Nearest integer |
+| `Math.random()` | Random number   |
+| `Math.abs()`    | Absolute value  |
+
+----------------------------------------------------------------------------------------
+
+8. Number Methods
+
+| Method         | Description          |
+| -------------- | -------------------- |
+| `parseInt()`   | String → Integer     |
+| `parseFloat()` | String → Decimal     |
+| `toFixed()`    | Fixed decimal places |
+| `toString()`   | Number → String      |
+
+----------------------------------------------------------------------------------------
+
+9. JSON Methods
+
+| Method             | Description          |
+| ------------------ | -------------------- |
+| `JSON.parse()`     | JSON string → Object |
+| `JSON.stringify()` | Object → JSON string |
+
+----------------------------------------------------------------------------------------
+
+10. Playwright Methods (Most Asked)
+
+| Method           | Description                       |
+| ---------------- | --------------------------------- |
+| `locator()`      | Creates a locator                 |
+| `click()`        | Clicks element                    |
+| `fill()`         | Enters text                       |
+| `type()`         | Types text character by character |
+| `press()`        | Press keyboard key                |
+| `check()`        | Check checkbox                    |
+| `uncheck()`      | Uncheck checkbox                  |
+| `selectOption()` | Select dropdown option            |
+| `hover()`        | Hover over element                |
+| `dblclick()`     | Double-click                      |
+| `dragTo()`       | Drag and drop                     |
+| `textContent()`  | Get text                          |
+| `innerText()`    | Get visible text                  |
+| `inputValue()`   | Get input value                   |
+| `isVisible()`    | Check visibility                  |
+| `isEnabled()`    | Check enabled state               |
+| `waitFor()`      | Wait for locator state            |
+| `screenshot()`   | Capture screenshot                |
+
+----------------------------------------------------------------------------------------
+
+Interview Focus (Most Important)
+
+If I had to shortlist only 15 methods for your interview, I would pick:
+
+map()
+filter()
+reduce()
+find()
+findIndex()
+forEach()
+some()
+every()
+includes()
+push()
+pop()
+slice()
+splice()
+split()
+join()
+
+These are the methods that appear most often in Playwright automation code and are commonly discussed during JavaScript/TypeScript interviews.

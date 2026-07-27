@@ -1,0 +1,430 @@
+How do you approach API testing?
+
+I start by understanding the API contract from the API documentation, such as Swagger or the functional specification. I identify the request method, endpoint, authentication mechanism, mandatory headers, request payload, and expected response. I then execute positive and negative scenarios using Postman. In addition to validating the status code, I verify the response body, response time, headers, business validations, and database updates where applicable. If the API interacts with downstream systems, I also verify that the data is propagated correctly through the integration."
+
+#####################################################################################
+What API test cases do you normally write?
+
+Positive Scenarios
+    Valid authentication token
+    Valid request payload
+    Mandatory fields provided
+    Successful data creation/update
+    Correct response body
+    Correct status code
+    Database updated correctly
+
+Negative Scenarios
+    Invalid authentication token
+    Missing mandatory fields
+    Invalid data types
+    Boundary values
+    SQL injection attempts
+    Invalid IDs
+    Expired session/token
+    Duplicate requests
+    Unsupported HTTP method
+#####################################################################################
+List the Status Codes in API testing
+
+| Status | Meaning                                 |
+| ------ | --------------------------------------- |
+| 200    | Success                                 |
+| 201    | Resource Created                        |
+| 202    | Accepted for processing                 |
+| 204    | Success, no content                     |
+| 400    | Bad Request                             |
+| 401    | Unauthorized                            |
+| 403    | Forbidden                               |
+| 404    | Not Found                               |
+| 405    | Method Not Allowed                      |
+| 409    | Conflict                                |
+| 415    | Unsupported Media Type                  |
+| 422    | Validation Failed (common in REST APIs) |
+| 500    | Internal Server Error                   |
+| 502    | Bad Gateway                             |
+| 503    | Service Unavailable                     |
+
+#####################################################################################
+What do you validate besides the status code?
+A successful status code alone doesn't guarantee that the API is functioning correctly. I validate the response payload, response headers, business rules, response time, data consistency, database updates, downstream integrations, and error messages. I also verify that no unexpected fields are returned and that sensitive information isn't exposed."
+
+#####################################################################################
+What are the common headers in API testing?
+Authorization
+Content-Type
+Accept
+Cache-Control
+Cookie
+Correlation-ID / Request-ID (used for tracing in distributed systems)
+
+#####################################################################################
+How do you validate Payload?
+I verify that all mandatory fields are present, optional fields behave correctly, data types match the API contract, boundary values are handled correctly, nested objects are returned as expected, and sensitive fields are not exposed. I also verify that the business rules are correctly reflected in the response.
+
+#####################################################################################
+How do you validate Schema?
+Schema validation ensures that the API response follows the agreed contract, including field names, data types, mandatory attributes, and object structure. This helps identify breaking changes introduced by developers.
+#####################################################################################
+How do you test API error handling?
+
+I intentionally send invalid requests, missing mandatory fields, invalid authentication tokens, malformed payloads, unsupported HTTP methods, and invalid resource IDs. I verify that the API returns the appropriate status code, meaningful error messages, and does not expose internal implementation details such as stack traces.
+
+#####################################################################################
+How do you validate Data using SQL?
+After executing the API, I validate whether the expected data has been correctly inserted, updated, or deleted in the database. I compare the request payload with the database values to ensure data integrity. I also verify relationships across multiple tables where applicable.
+
+#####################################################################################
+How do you understand Data Flow Between Systems ?
+I first understand the complete business flow rather than testing a single component. For example, when a user submits a request through the UI, I verify that the UI calls the correct API, the API processes the request, the data is persisted in the database, and any downstream integrations or notifications are triggered successfully. If an issue occurs, I isolate the layer where the failure originated.
+
+#####################################################################################
+Integration Testing
+
+For integration testing, I verify that data flows correctly between multiple systems and that each service handles both successful and failure scenarios. I validate request and response mappings, error propagation, retry mechanisms where applicable, and ensure that failures in one service do not produce inconsistent data in another.
+example :
+
+#####################################################################################
+
+Backend Impact of Frontend Changes
+
+Even if the UI change appears small, I verify whether it affects the underlying API requests, payload structure, validations, business logic, database updates, and integrations. For example, adding a new mandatory field on the UI may require API changes, database schema updates, and modifications to downstream services. Therefore, I validate the complete flow rather than limiting testing to the user interface.
+
+#####################################################################################
+SQL injection attempts in API testing
+In an API testing interview, SQL Injection (SQLi) falls under Security Testing and Input Validation. Interviewers will expect you to explain where SQLi hides in API endpoints, how to test for it using API tools (like Postman or Burp Suite), and how to frame bug reports.
+
+Simple example
+
+Suppose an API does this behind the scenes
+SELECT * FROM users WHERE username = 'INPUT';
+
+If the API accepts a login request like:
+
+POST /api/login
+Content-Type: application/json
+{"username":"admin' OR 1=1--","password":"anything"}
+
+and the server concatenates that input directly into SQL, the query may become:
+SELECT * FROM users WHERE username = 'admin' OR 1=1--' AND password = 'anything';
+
+That can make the condition always true and let the attacker bypass login
+What testers look for
+Typical signs include:
+
+Unexpected 200 OK responses with data that should not be returned.
+
+Database error messages.
+
+A noticeable delay when using time-based payloads like SLEEP(5).
+
+How to prevent it
+Use parameterized queries or prepared statements instead of string concatenation, and return generic errors rather than database details
+
+#####################################################################################
+What does idempotent operation means
+
+Performing the same request multiple times produces the same final result as performing it once
+
+| Method | Idempotent?  | Reason                                                                               |
+| ------ | -----------  | ------------------------------------------------------------------------------------ |
+| GET    | ✅ Yes       | Reading data doesn't change the resource.                                           |
+| POST   | ❌ No        | Creates a new resource each time (typically).                                        |
+| PUT    | ✅ Yes       | Replaces the resource with the same data each time.                                  |
+| PATCH  | ⚠️ Depends   | Setting a value is idempotent; incrementing or appending is not.                     |
+| DELETE | ✅ Yes       | After the resource is deleted, repeating the request doesn't change the final state. |
+
+
+#####################################################################################
+
+What is the difference between PUT and PATCH
+| PUT                                          | PATCH                                           |
+| -------------------------------------------- | ----------------------------------------------- |
+| Replaces the entire resource                 | Updates only specific fields                    |
+| Client sends the complete object             | Client sends only the fields to update          |
+| Missing fields may be overwritten or removed | Unspecified fields remain unchanged             |
+| Idempotent                                   | Usually idempotent (when implemented correctly) |
+| Used for full updates                        | Used for partial updates                        |
+| -------------------------------------------- | ----------------------------------------------- |
+
+
+example :
+Existing json
+
+{
+  "id":101,
+  "name":"Ramesh",
+  "city":"Hyderabad",
+  "age":30
+}
+-----------------
+Executing put method with
+endpoint : PUT /users/101
+payload is below
+
+{
+  "name":"Ramesh",
+  "city":"Bangalore",
+  "age":31
+}
+----------
+output
+{
+  "id":101,
+  "name":"Ramesh",
+  "city":"Bangalore", //change
+  "age":31 //change
+}
+
+
+#####################################################################################
+PATCH example
+
+Existing payload
+{
+  "id":101,
+  "name":"Ramesh",
+  "city":"Hyderabad",
+  "age":30
+}
+
+endpoint : PATCH /users/101
+below is payload
+{
+  "city":"Bangalore"
+}
+
+{
+  "id":101,
+  "name":"Ramesh",
+  "city":"Bangalore",
+  "age":30
+}
+
+#####################################################################################
+What are the main challenges in API testing
+
+The biggest challenges in API testing are authentication, dependency management, test data preparation, environment configuration, response validation, and negative testing. APIs are often interconnected, so if one service fails, downstream services may also fail. I also validate status codes, response schema, headers, database updates, and business rules. In automation, I focus on dynamic token handling, reusable test data, and integrating API tests into CI/CD pipelines so they provide fast feedback. For performance, I monitor response times and validate APIs under load using tools like JMeter when required.
+
+1. Authentication & Authorization
+
+Examples:
+
+OAuth
+JWT
+Bearer Tokens
+API Keys
+
+Challenges:
+
+Token expiration
+Refresh tokens
+Invalid credentials
+Role-based access
+
+Example:
+
+During API automation, expired JWT tokens can cause authentication failures, so we need to generate or refresh tokens dynamically.
+
+2. Test Data Management
+
+One API depends on another.
+
+Example:
+
+Create User
+      ↓
+Get User
+      ↓
+Update User
+      ↓
+Delete User
+
+Challenges:
+
+Reusing data
+Cleaning test data
+Duplicate records
+3. API Dependencies
+
+Many APIs depend on other services.
+
+Example:
+
+Login API
+     ↓
+Order API
+     ↓
+Payment API
+     ↓
+Shipping API
+
+If Login fails
+
+↓
+
+Everything fails.
+
+4. Environment Issues
+
+Common problems:
+
+Wrong URL
+Incorrect configuration
+Missing certificates
+Firewall restrictions
+5. Data Validation
+
+Need to validate
+
+Database
+Response
+UI
+Backend
+
+Example
+
+POST Employee
+
+↓
+
+Verify Database
+
+↓
+
+Verify UI
+
+↓
+
+Verify API
+6. Performance
+
+Challenges
+
+Slow response
+High latency
+Timeout
+Concurrent users
+
+Example:
+
+Expected
+
+200 ms
+
+Actual
+
+4 seconds
+7. Response Validation
+
+Need to verify
+
+Status Code
+Response Body
+Headers
+Cookies
+Schema
+
+Example
+
+{
+"name":"Ramesh",
+"salary":50000
+}
+
+Need to validate
+
+datatype
+mandatory fields
+null values
+unexpected fields
+8. Negative Testing
+
+Most important challenge.
+
+Need to validate
+
+Invalid IDs
+Empty payload
+Invalid JSON
+Wrong datatype
+Missing mandatory fields
+
+Example
+
+{
+"name":123
+}
+
+Expected
+
+400 Bad Request
+9. Versioning
+
+Example
+
+v1
+
+↓
+
+v2
+
+↓
+
+v3
+
+Need to ensure
+
+Existing clients don't break.
+Backward compatibility is maintained.
+New features work without affecting old ones.
+10. Error Handling
+
+Need to verify
+
+400
+401
+403
+404
+405
+409
+415
+429
+500
+502
+503
+504
+
+Responses should contain meaningful messages.
+
+11. Rate Limiting
+
+Example
+
+100 requests/minute
+
+Need to validate
+
+API returns
+429 Too Many Requests
+12. Mocking External APIs
+
+Sometimes
+
+Payment Gateway
+
+↓
+
+SMS Gateway
+
+↓
+
+Email Service
+
+are unavailable.
+
+Need to use
+
+Mock Server
+WireMock
+Postman Mock Server

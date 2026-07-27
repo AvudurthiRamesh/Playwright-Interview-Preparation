@@ -1,0 +1,686 @@
+Employee Table
+--------------------------------------------------------
+
+| EmpID | Name  | Department | Salary |
+| ----- | ----- | ---------- | ------ |
+|   101 | John  | IT         |  60000 |
+|   102 | Mike  | HR         |  45000 |
+|   103 | David | IT         |  70000 |
+|   104 | Sara  | Finance    |  80000 |
+|   105 | Alex  | HR         |  50000 |
+
+--------------------------------------------------------
+
+Write a query to retrieve:
+Q : Employee Name, Department, Salary for employees whose salary is greater than 50,000 and sort the results by Salary in descending order.
+
+A : select Name, Department, Salary from Employee where Salary >50000 order by Salary desc
+
+Expected Output
+
+| Name  | Department | Salary |
+| ----- | ---------- | ------ |
+| Sara  | Finance    | 80000  |
+| David | IT         | 70000  |
+| John  | IT         | 60000  |
+
+
+--------------------------------------------------------
+
+write a query to display: Department 
+
+Number of Employees in each department
+Only show departments that have more than one employee.
+Sort the results by the employee count in descending order.
+
+select Department, count(*) as n from Employee Group By Department, Having count(*) > 1 order by n desc
+
+Expected Output
+| Department |  n |
+| ---------- | -- |
+| IT         |  2 |
+| HR         |  2 |
+
+| WHERE                                         | HAVING                                                       |
+| --------------------------------------------- | ------------------------------------------------------------ |
+| Filters individual rows                       | Filters grouped/aggregated results                           |
+| Executed before `GROUP BY`                    | Executed after `GROUP BY`                                    |
+| Cannot use aggregate functions like `COUNT()` | Can use aggregate functions like `COUNT()`, `SUM()`, `AVG()` |
+
+A simple way to remember it:
+
+WHERE → Before aggregation
+HAVING → After aggregation
+--------------------------------------------------------
+
+Write a query to find the employee(s) with the second highest salary.
+
+Using subquery:
+
+select EmpID, Name, MAX(Salary) as Sal from Employee where MAX(select salary from Employee)
+
+Using DensRank
+
+SELECT *
+FROM
+(
+    SELECT *,
+           DENSE_RANK() OVER
+           (ORDER BY Salary DESC) AS rnk
+    FROM Employee
+) A
+WHERE rnk = 2;
+
+--------------------------------------------------------
+JOINS CONCEPT EXPLANATION WITH EXAMPLES
+
+1. INNER JOIN (Center)
+
+🔴 Only the common (matching) records
+
+SELECT *
+FROM A
+INNER JOIN B
+ON A.Key = B.Key;
+A ∩ B
+QA Example
+Employees who belong to a valid department.
+Orders that have a payment.
+Customers who have placed at least one order.
+
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+2. LEFT JOIN (Top Left)
+
+🔴 Everything from A + matching records from B
+
+SELECT *
+FROM A
+LEFT JOIN B
+ON A.Key = B.Key;
+
+All A
++
+Matching B
+
+If B doesn't exist
+↓
+NULL
+
+QA Example
+
+Customer
+
+↓
+
+Orders
+
+Need all customers, even if they never ordered.
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+3. LEFT JOIN + WHERE B.Key IS NULL (Middle Left)
+
+This is one of the most frequently asked interview questions.
+
+SELECT *
+FROM A
+LEFT JOIN B
+ON A.Key = B.Key
+WHERE B.Key IS NULL;
+
+Only A records
+
+that have NO match in B
+
+QA Example
+Customers without Orders
+Orders without Payments
+Employees without Departments
+
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+4. RIGHT JOIN (Top Right)
+
+SELECT *
+FROM A
+RIGHT JOIN B
+ON A.Key = B.Key;
+
+B
++
+Matching A
+
+QA Example
+Show all departments,
+even if no employees exist.
+
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+5. RIGHT JOIN + WHERE A.Key IS NULL (Middle Right)
+
+SELECT *
+FROM A
+RIGHT JOIN B
+ON A.Key = B.Key
+WHERE A.Key IS NULL;
+
+B
+without matching A
+
+QA Example
+
+Departments without Employees
+
+Products without Sales
+
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+6. FULL OUTER JOIN (Bottom Left)
+
+SELECT *
+FROM A
+FULL OUTER JOIN B
+ON A.Key=B.Key;
+
+A
++
+Matching
++
+B
+
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+7. FULL OUTER JOIN + NULL Check (Bottom Right)
+
+SELECT *
+FROM A
+FULL OUTER JOIN B
+ON A.Key=B.Key
+WHERE A.Key IS NULL
+OR B.Key IS NULL;
+
+Only
+
+Non-matching records.
+
+QA Example
+Data Migration
+Need to identify
+Records existing only in Source
+OR
+Only in Target
+
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+| Join                | Business Question                                           |
+| ------------------- | ----------------------------------------------------------- |
+| INNER JOIN          | Give me matching records from both tables.                  |
+| LEFT JOIN           | Show all parent records, even if child records don't exist. |
+| LEFT JOIN + IS NULL | Find missing child records.                                 |
+| RIGHT JOIN          | Show all master records, even if transactions don't exist.  |
+| FULL OUTER JOIN     | Compare two datasets and include everything.                |
+| SELF JOIN           | Compare rows within the same table (Employee → Manager).    |
+
+--------------------------------------------------------
+
+
+Department Table
+-----------------------------------
+| EmpID | Name  | DeptID | Salary |
+| ----: | ----- | -----: | -----: |
+|   101 | John  |      1 |  60000 |
+|   102 | Mike  |      2 |  45000 |
+|   103 | David |      1 |  70000 |
+|   104 | Sara  |      3 |  80000 |
+|   105 | Alex  |      2 |  50000 |
+|   106 | James |   NULL |  55000 |
+-----------------------------------
+Employee Table
+--------------------------------------------------------
+
+| EmpID | Name  | Department | Salary |
+| ----- | ----- | ---------- | ------ |
+|   101 | John  | IT         |  60000 |
+|   102 | Mike  | HR         |  45000 |
+|   103 | David | IT         |  70000 |
+|   104 | Sara  | Finance    |  80000 |
+|   105 | Alex  | HR         |  50000 |
+--------------------------------------------------------
+
+Write a query to display:
+
+Employee Name
+Department Name
+Salary
+Only include employees who belong to a department.
+Sort by Salary (Highest first).
+
+SELECT
+    E.Name,
+    D.DepartmentName,
+    E.Salary
+FROM Employee E
+INNER JOIN Department D
+ON E.DeptID = D.DeptID
+ORDER BY E.Salary DESC;
+
+--------------------------------------------------------
+Employee Table
+
+| EmpID | Name  | DeptID | Salary |   
+| ----: | ----- | -----: | -----: |   
+|   101 | John  |      1 |  60000 |   
+|   102 | Mike  |      2 |  45000 |   
+|   103 | David |      1 |  70000 |   
+|   104 | Sara  |      3 |  80000 |   
+|   105 | Alex  |      2 |  50000 |   
+|   106 | James |   NULL |  55000 |   
+
+Department Table
+
+| DeptID | DepartmentName |
+| -----: | -------------- |
+|      1 | IT             |
+|      2 | HR             |
+|      3 | Finance        |
+|      4 | Marketing      |
+
+Write a SQL query to display:
+
+Employee Name
+Department Name
+Salary
+
+Conditions:
+Display only employees who belong to a department.
+Sort by salary in descending order.
+
+SELECT
+    E.Name,
+    D.DepartmentName,
+    E.Salary
+FROM Employee E
+INNER JOIN Department D
+ON E.DeptID = D.DeptID
+ORDER BY E.Salary DESC;
+
+"I used an INNER JOIN because the requirement was to retrieve only employees who belong to a department. INNER JOIN returns only the records where a matching DeptID exists in both the Employee and Department tables. Employees without a matching department, such as those with a NULL DeptID, are excluded. If I had used a LEFT JOIN, all employees would have been returned, including those without a department, with the department columns showing NULL."
+
+--------------------------------------------------------
+Customer table
+
+| CustomerID | Name   |
+| ---------: | ------ |
+|          1 | Ramesh |
+|          2 | John   |
+|          3 | Mike   |
+
+Orders Table
+
+| OrderID | CustomerID | Amount |
+| ------: | ---------: | -----: |
+|     101 |          1 |    500 |
+|     102 |          1 |    700 |
+|     103 |          2 |    300 |
+
+Write a query to find customers who have never placed an order.
+
+select c.CustomerID, c.Name from Customer left join Orders O on c.CustomerID = O.CustomerID where O.CustomerID is NULL
+
+--------------------------------------------------------
+
+Suppose you're testing an e-commerce application.
+
+When a customer places an order:
+> A record should be inserted into the Orders table.
+> A corresponding record should be inserted into the Payments table.
+
+Write a query to find all orders that do not have a corresponding payment record.
+
+Order Table
+
+| OrderID | CustomerID | Amount |
+| ------: | ---------: | -----: |
+|    1001 |        101 |    500 |
+|    1002 |        102 |   1200 |
+|    1003 |        103 |    800 |
+|    1004 |        104 |    650 |
+|    1005 |        105 |    950 |
+
+Payments Table 
+
+| PaymentID | OrderID | Status  |
+| --------: | ------: | ------- |
+|      5001 |    1001 | SUCCESS |
+|      5002 |    1002 | SUCCESS |
+|      5003 |    1003 | FAILED  |
+|      5004 |    1005 | SUCCESS |
+
+SELECT
+    O.OrderID,
+    O.CustomerID,
+    O.Amount
+FROM Orders O
+LEFT JOIN Payments P
+ON O.OrderID = P.OrderID
+WHERE P.OrderID IS NULL;
+
+--------------------------------------------------------
+
+Employee Table
+
+| EmpID | Name  | ManagerID | Salary |
+| ----: | ----- | --------: | -----: |
+|   101 | John  |       104 |  60000 |
+|   102 | Mike  |       104 |  45000 |
+|   103 | David |       101 |  70000 |
+|   104 | Sara  |      NULL |  80000 |
+|   105 | Alex  |       101 |  50000 |
+|   106 | James |       102 |  55000 |
+
+Write a query to find employees earning more than their manager.
+
+SELECT
+    E.Name AS Employee,
+    M.Name AS Manager,
+    E.Salary AS EmployeeSalary,
+    M.Salary AS ManagerSalary
+FROM Employee E
+INNER JOIN Employee M
+ON E.ManagerID = M.EmpID
+WHERE E.Salary > M.Salary;
+
+--------------------------------------------------------
+                    Topic: SELF JOIN
+                ------------------------
+
+Employee Table
+
+| EmpID | Name  | ManagerID | Salary |
+| ----: | ----- | --------: | -----: |
+|   101 | John  |       104 |  60000 |
+|   102 | Mike  |       104 |  45000 |
+|   103 | David |       101 |  70000 |
+|   104 | Sara  |      NULL |  80000 |
+|   105 | Alex  |       101 |  50000 |
+|   106 | James |       102 |  55000 |
+
+Write a query to display:
+Employee Name
+Manager Name
+
+select e.Name as emp, m.Name as manager, e.EmpID as empID, m.EmpID as managerID from Employee e inner join Employee e on e.EmpID=m.EmpID where ManagerID is NOT NULL
+
+SELECT
+    E.Name AS Employee,
+    M.Name AS Manager,
+    E.EmpID AS EmployeeID,
+    M.EmpID AS ManagerID
+FROM Employee E
+INNER JOIN Employee M
+ON E.ManagerID = M.EmpID
+WHERE E.ManagerID IS NOT NULL;
+
+--------------------------------------------------------
+
+| Topic         | Syntax                                              | Example                 |Tip
+| ------------- | --------------------------------------------------- | ----------------------- |----------------------- | 
+| DISTINCT  | `SELECT DISTINCT Dept FROM Employee;`               | Remove duplicate values | `DISTINCT` can be used on multiple columns.                |
+| LIKE      | `WHERE Name LIKE 'J%'`                              | Starts with J           | `%` = any number of characters                             |
+| Wildcards | `%`, `_`, `[]`, `[^]`                               | `LIKE '_a%'`            | `_` = exactly one character                                |
+| IN        | `WHERE Dept IN ('IT','HR')`                         | Multiple values         | Cleaner than multiple `OR`s                                |
+| BETWEEN   | `Salary BETWEEN 50000 AND 70000`                    | Inclusive               | Includes both 50000 and 70000                              |
+| IS NULL   | `WHERE ManagerID IS NULL`                           | Find NULL values        | Never use `= NULL`                                         |
+| UPDATE    | `UPDATE Employee SET Salary=60000 WHERE EmpID=101;` | Update rows             | Always use WHERE unless updating all rows              |
+| DELETE    | `DELETE FROM Employee WHERE EmpID=101;`             | Delete specific rows    | Can be rolled back inside a transaction                    |
+| TRUNCATE  | `TRUNCATE TABLE Employee;`                          | Deletes all rows        | Faster than DELETE, no WHERE, resets identity (SQL Server) |
+| DROP      | `DROP TABLE Employee;`                              | Deletes table           | Table structure is removed completely                      |
+| ORDER BY  | `ORDER BY Salary DESC`                              | Sort results            | Default is ASC                                             |
+| TOP       | `SELECT TOP 5 * FROM Employee;`                     | First 5 rows            | SQL Server syntax                                          |
+
+--------------------------------------------------------
+
+Difference between DELETE, TRUNCATE, and DROP
+
+| DELETE                | TRUNCATE              | DROP                             |
+| --------------------- | --------------------- | -------------------------------- |
+| Removes selected rows | Removes all rows      | Removes the entire table         |
+| Supports `WHERE`      | No `WHERE`            | No `WHERE`                       |
+| Can delete one row    | Deletes all rows only | Deletes table structure and data |
+| Slower                | Faster                | Fastest                          |
+| Table remains         | Table remains (empty) | Table no longer exists           |
+
+--------------------------------------------------------
+
+Most frequently asking interview questions
+
+Find duplicate employees.
+Based on Employee Name
+
+SELECT Name,
+       COUNT(*) AS TotalEmployees
+FROM Employee
+GROUP BY Name
+HAVING COUNT(*) > 1;
+
+Based on Email
+
+SELECT Email,
+       COUNT(*) AS TotalEmployees
+FROM Employee
+GROUP BY Email
+HAVING COUNT(*) > 1;
+
+--------------------------------------------------------
+
+Find the Second Highest Salary
+
+Method 1 (Subquery)
+
+SELECT *
+FROM Employee
+WHERE Salary =
+(
+    SELECT MAX(Salary)
+    FROM Employee
+    WHERE Salary <
+    (
+        SELECT MAX(Salary)
+        FROM Employee
+    )
+);
+
+Method 2 (DENSE_RANK) ⭐ Recommended
+
+SELECT *
+FROM
+(
+    SELECT *,
+           DENSE_RANK() OVER (ORDER BY Salary DESC) AS RankNo
+    FROM Employee
+) E
+WHERE RankNo = 2;
+
+--------------------------------------------------------
+
+Find Customers Without Orders
+
+SELECT C.CustomerID,
+       C.CustomerName
+FROM Customer C
+LEFT JOIN Orders O
+ON C.CustomerID = O.CustomerID
+WHERE O.CustomerID IS NULL;
+
+--------------------------------------------------------
+
+Find Employees Earning More Than Their Manager
+
+SELECT
+    E.Name AS Employee,
+    M.Name AS Manager,
+    E.Salary,
+    M.Salary AS ManagerSalary
+FROM Employee E
+INNER JOIN Employee M
+ON E.ManagerID = M.EmpID
+WHERE E.Salary > M.Salary;
+
+--------------------------------------------------------
+
+Update Salaries by 10% for the IT Department
+
+UPDATE Employee
+SET Salary = Salary * 1.10
+WHERE Department = 'IT';
+
+--------------------------------------------------------
+
+Delete Inactive Users
+
+DELETE
+FROM Users
+WHERE Status = 'Inactive';
+
+
+DELETE
+FROM Users
+WHERE LastLoginDate < DATEADD(YEAR,-1,GETDATE());
+
+--------------------------------------------------------
+
+
+Compare Two Tables
+
+SELECT *
+FROM TableA
+EXCEPT
+SELECT *
+FROM TableB;
+
+--------------------------------------------------------
+
+Records in TableB but not in TableA
+
+SELECT *
+FROM TableB
+EXCEPT
+SELECT *
+FROM TableA;
+
+Using FULL OUTER JOIN
+
+SELECT *
+FROM TableA A
+FULL OUTER JOIN TableB B
+ON A.ID = B.ID
+WHERE A.ID IS NULL
+OR B.ID IS NULL;
+
+--------------------------------------------------------
+
+Validate API Data with Database
+API Response
+{
+   "CustomerID":101,
+   "Name":"Ramesh",
+   "City":"Hyderabad"
+}
+
+Database Validation
+SELECT CustomerID,
+       Name,
+       City
+FROM Customer
+WHERE CustomerID = 101;
+
+--------------------------------------------------------
+
+Find Customers Who Placed More Than 5 Orders
+
+SELECT CustomerID,
+       COUNT(*) AS TotalOrders
+FROM Orders
+GROUP BY CustomerID
+HAVING COUNT(*) > 5;
+
+--------------------------------------------------------
+
+Find Employees Working in IT Department
+
+SELECT *
+FROM Employee
+WHERE Department = 'IT';
+--------------------------------------------------------
+
+Find Employees Whose Name Starts with 'A'
+SELECT *
+FROM Employee
+WHERE Name LIKE 'A%';
+--------------------------------------------------------
+
+
+Find Employees Whose Name Ends with 'n'
+SELECT *
+FROM Employee
+WHERE Name LIKE '%n';
+--------------------------------------------------------
+
+Find Employees Whose Second Letter is 'a'
+
+SELECT *
+FROM Employee
+WHERE Name LIKE '_a%';
+
+--------------------------------------------------------
+
+Find Employees Between Salary Range
+SELECT *
+FROM Employee
+WHERE Salary BETWEEN 50000 AND 80000;
+
+--------------------------------------------------------
+
+Find Employees Belonging to Multiple Departments
+
+SELECT Department,
+       COUNT(*) AS TotalEmployees
+FROM Employee
+GROUP BY Department;
+
+--------------------------------------------------------
+
+Find Top 5 Highest Paid Employees
+
+SELECT TOP 5 *
+FROM Employee
+ORDER BY Salary DESC;
+
+--------------------------------------------------------
+
+Find Employees Without Department
+
+SELECT *
+FROM Employee
+WHERE Department IS NULL;
+
+--------------------------------------------------------
+
+Find Total Employees Department Wise
+SELECT Department,
+       COUNT(*) AS EmployeeCount
+FROM Employee
+GROUP BY Department;
+
+--------------------------------------------------------
+
+Find Maximum Salary in Each Department
+SELECT Department,
+       MAX(Salary) AS MaxSalary
+FROM Employee
+GROUP BY Department;
+
+--------------------------------------------------------
+
+Find Average Salary Department Wise
+SELECT Department,
+       AVG(Salary) AS AverageSalary
+FROM Employee
+GROUP BY Department;
+

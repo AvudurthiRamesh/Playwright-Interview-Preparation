@@ -1,0 +1,362 @@
+Tell me about the Software Testing Life Cycle (STLC). Explain each phase and what deliverables you produce in every phase.
+
+1. Requirement Analysis
+Understand business and functional requirements.
+Identify testable requirements.
+Clarify ambiguities with Business Analysts and Product Owners.
+
+Deliverables:
+
+Requirement Review Notes
+Requirement Traceability inputs
+Risk Analysis
+2. Test Planning
+Define testing scope.
+Decide test strategy.
+Estimate effort.
+Allocate resources.
+Identify risks and timelines.
+
+Deliverables:
+
+Test Plan
+Test Strategy
+Effort Estimation
+3. Test Case Design
+Prepare test scenarios.
+Write test cases.
+Prepare test data.
+Peer review test cases.
+
+Deliverables:
+
+Test Cases
+Test Data
+RTM (Requirement Traceability Matrix)
+4. Test Environment Setup
+Verify application deployment.
+Validate environment readiness.
+Perform smoke testing.
+
+Deliverables:
+
+Environment Readiness Report
+Smoke Test Results
+5. Test Execution
+Execute test cases.
+Record pass/fail status.
+Log defects.
+Perform retesting and regression testing after fixes.
+
+Deliverables:
+
+Execution Report
+Defect Log
+Daily Status Report
+6. Test Closure
+Verify completion of testing activities.
+Analyze defect metrics.
+Document lessons learned.
+Obtain sign-off.
+
+Deliverables:
+
+Test Summary Report
+Test Closure Report
+Quality Metrics
+
+------------------------------------------------------------------
+
+What is the difference between Verification and Validation?
+
+"Verification is the process of ensuring that the software is being developed according to the specified requirements, design documents, and standards. It is a static activity and typically involves reviews, walkthroughs, and inspections without executing the application.
+
+Validation is the process of ensuring that the developed application meets the business requirements and user expectations. It is a dynamic activity where we execute the application through functional, integration, system, and user acceptance testing."
+
+"For example, during requirement reviews, if I verify that the user story clearly specifies mandatory fields, validation rules, and acceptance criteria, that is verification.
+
+After the feature is developed, when I execute test cases to confirm that the application behaves as expected and satisfies the business need, that is validation."
+
+------------------------------------------------------------------
+
+What is the difference between Smoke Testing and Sanity Testing?
+"Smoke Testing is performed when a new build is deployed to verify that the application's critical functionalities are working and that the build is stable enough for detailed testing. For example, I verify login, application launch, navigation, and other core business flows. If the smoke test fails, we reject the build and return it to the development team."
+
+"Sanity Testing is performed after a defect fix or a minor enhancement to verify that the specific change works correctly and that the related functionality has not been adversely affected. It is narrower in scope than smoke testing."
+
+------------------------------------------------------------------
+
+What is the difference between Regression Testing and Retesting?
+
+Retesting:
+Purpose: Verify that the specific defect has been fixed.
+Example:
+Bug: Login button doesn't work.
+Developer fixes it.
+You execute the same test case (and related checks if needed) to confirm the login now works.
+
+Regression Testing:
+
+Purpose: Ensure that the new code change hasn't broken any existing functionality.
+Continuing the same example:
+The developer fixed the login issue.
+Now you verify that:
+Forgot Password still works.
+Remember Me still works.
+User registration still works.
+Dashboard opens correctly after login.
+Role-based access is unaffected.
+
+------------------------------------------------------------------
+
+Can you explain the Defect Life Cycle?
+
+"When I identify a defect, I first verify that it is reproducible and not caused by incorrect test data, permissions, or environment issues. I also validate it across relevant browsers or environments if applicable."
+
+"Once confirmed, I log the defect in Jira/Azure DevOps with a clear title, severity, priority, environment details, steps to reproduce, expected versus actual results, and supporting evidence such as screenshots, logs, or HAR files."
+
+"The defect is then assigned to the developer. After the developer fixes it and marks it ready for QA, I perform retesting to verify the fix. If the issue is resolved, I close the defect. If it still exists or a related issue remains, I reopen it with updated evidence."
+
+------------------------------------------------------------------
+
+What is the difference between Severity and Priority?
+"Severity indicates the impact of a defect on the application's functionality, whereas Priority indicates how urgently the defect should be fixed."
+
+Severity is usually assessed by the QA/Test Engineer because they evaluate how much the defect affects the application.
+Priority is typically decided by the Product Owner, Project Manager, or Business Stakeholders based on business needs, release timelines, and customer impact. In some organizations, QA may recommend a priority, but the business team makes the final decision.
+
+Examples
+Example 1: High Severity, Low Priority
+
+Suppose there is a typo or layout issue on an Admin page that only internal users access once a year.
+
+Actually, that's not a good example for high severity.
+
+A better example is:
+
+A rarely used "Export to XML" feature crashes the application.
+
+It crashes the application → High Severity
+Very few customers use this feature → Low Priority
+Example 2: Low Severity, High Priority
+
+A typo on the home page:
+
+Instead of:
+
+Welcome
+
+It displays:
+
+Welcom
+
+Functionality is not affected → Low Severity
+It's visible to every customer on the landing page → High Priority
+Example 3: High Severity, High Priority
+
+Users cannot log in.
+
+Core functionality is broken → High Severity
+Business is impacted immediately → High Priority
+Example 4: Low Severity, Low Priority
+
+The company logo is misaligned on an internal reports page that very few users access.
+
+Doesn't affect functionality → Low Severity
+Not urgent → Low Priority
+
+------------------------------------------------------------------
+
+How do you get involved early in the requirement or design phase?
+I prefer to get involved as early as possible, ideally during backlog refinement and requirement discussions. During those sessions, I review user stories and acceptance criteria from a QA perspective. I look for ambiguities, missing validations, edge cases, dependencies, and non-functional requirements.
+
+If I identify gaps, I discuss them with the Product Owner, Business Analyst, or developers before implementation starts. This helps avoid misunderstandings and reduces the number of defects later in the sprint.
+
+I also begin identifying high-level test scenarios, test data requirements, impacted modules, and automation opportunities even before development is completed. This allows the QA team to start test preparation early and shortens the testing cycle.
+
+------------------------------------------------------------------
+
+How do you collaborate with developers, Product Owners, Business Analysts, and stakeholders?
+
+Requirement clarification with BAs.
+Discussing technical implementation with developers.
+Participating in sprint planning and daily stand-ups.
+Working with Product Owners on acceptance criteria.
+Coordinating with DevOps for deployments.
+Updating stakeholders during test execution.
+
+From your own experience, you have examples like:
+
+Working with the IAM team during the URL migration.
+Coordinating smoke testing after deployments.
+Handling multiple regional applications.
+Collecting HAR files to help developers diagnose issues.
+
+------------------------------------------------------------------
+
+How do you prevent defects instead of only finding them?
+
+Possible points:
+Review requirements before development.
+Challenge unclear acceptance criteria.
+Identify edge cases early.
+Review test cases with the team.
+Pair with developers when needed.
+Promote API testing before UI testing.
+Encourage unit testing and code reviews.
+Automate regression suites.
+Validate deployments with smoke tests.
+
+------------------------------------------------------------------
+
+How do you take ownership of quality across the SDLC?
+
+A stronger approach is to walk through each phase:
+
+
+Requirements    > Review stories, clarify acceptance criteria
+Design          > Raise risks, discuss edge cases
+Development     > Clarify requirements, support developers, review testability
+Testing	Execute > functional, API, regression, automation
+Release	        > Perform smoke testing and release validation
+Production      > Investigate incidents, validate hotfixes, contribute to RCA
+
+This shows quality isn't confined to the testing phase.
+
+------------------------------------------------------------------
+
+Topic 5: Give an example where you improved a QA process
+
+
+From what we've discussed previously, one strong example is your BI Automation Framework.
+
+You can explain:
+
+Previously, screenshots were captured manually.
+You designed a generic Playwright + TypeScript framework.
+It supported JSON-driven execution.
+It worked across Power BI and Tableau.
+It reduced repetitive effort and improved consistency.
+
+That's a concrete improvement with measurable value.
+
+You could also mention:
+
+Introducing sprint metrics in Azure DevOps.
+Using HAR analysis to speed up defect investigation.
+Prioritizing testing across 30 applications using boards and capacity planning.
+
+------------------------------------------------------------------
+
+How do you define test coverage?
+test coverage means ensuring that all critical business functionality, user workflows, integrations, APIs, edge cases, and non-functional requirements have been adequately validated based on the project scope and risk. I don't look at coverage only in terms of the number of test cases. I focus on whether the application has been tested from the business, technical, and user perspectives.
+
+------------------------------------------------------------------
+
+How do you measure whether coverage is sufficient?
+I don't measure test coverage based only on the number of test cases executed or a percentage target. Instead, I assess whether all business requirements, acceptance criteria, critical user journeys, and high-risk areas have been adequately tested. I ensure that positive, negative, boundary, and integration scenarios are covered, along with regression testing for impacted modules. I also consider factors such as code changes, past production defects, customer usage patterns, and any known technical risks. Before sign-off, I review whether there are any untested areas due to environment constraints, dependency issues, or time limitations, and communicate those residual risks to stakeholders. If all critical functionality has been validated and the remaining risks are understood and accepted by the business, I consider the test coverage sufficient for that release.
+
+------------------------------------------------------------------
+
+How do you decide what areas need deeper testing?
+"I decide what areas need deeper testing by performing a risk assessment rather than treating every feature equally. I first look at the business criticality of the functionality, such as login, payments, or customer-facing features, because failures there have a high business impact. Next, I consider the scope and complexity of the code changes—new features, major enhancements, or refactored modules typically require more extensive testing. I also review past production defects and defect trends, as modules with a history of issues are more likely to introduce regressions. In addition, I evaluate integration points with external systems, APIs, and databases, since these areas often have higher failure risks. Finally, I consider factors such as customer usage patterns, regulatory requirements, and release timelines. Based on these inputs, I prioritize testing effort so that the highest-risk areas receive the deepest validation while ensuring the overall release remains well covered."
+
+------------------------------------------------------------------
+
+How do you design test scenarios?
+I start with the user story and acceptance criteria to understand the expected behavior. Then I identify the primary user flow, alternate flows, exception scenarios, negative cases, boundary values, validations, integration points, security considerations, and regression impact.
+
+------------------------------------------------------------------
+
+How do you communicate testing gaps before release?
+"If I identify any testing gaps or residual risks, I discuss them with the Product Owner, Development Lead, and Release Manager before the release. I clearly explain what has been tested, what has not been tested, why it couldn't be tested—for example, environment constraints, dependency issues, or time limitations—and the potential business impact. Based on this information, stakeholders can make an informed release decision."
+
+------------------------------------------------------------------
+
+How do you approach exploratory testing for a new feature?
+When I perform exploratory testing for a new feature, I first spend time understanding the business requirement, acceptance criteria, and the purpose of the feature. Before executing any predefined test cases, I try to think like an end user and identify how the feature might be used in real-world scenarios. I explore both expected and unexpected user behaviors, validate business rules, challenge assumptions, and look for edge cases, usability concerns, integration issues, and data validation problems. My objective is not only to verify that the feature works as designed but also to uncover issues that may not have been considered during requirement analysis or test case design."
+
+------------------------------------------------------------------
+
+How do you structure an exploratory testing session?    
+I don't perform exploratory testing randomly. I usually divide the session into focused time-boxed activities. I start by identifying the feature or workflow I want to explore, define a clear objective for the session, and then execute different user journeys while intentionally varying inputs, navigation paths, permissions, browsers, and data. I make notes throughout the session, capture screenshots or logs for any unexpected behavior, and document observations immediately. At the end of the session, I categorize my findings into defects, potential improvements, additional test cases, or candidates for automation."
+
+------------------------------------------------------------------
+
+How do you identify risk areas, user journeys, edge cases, and negative scenarios?
+"I identify risk areas by looking at business-critical functionality, recent code changes, complex workflows, integration points, and modules that have historically produced defects. I map the primary user journey first and then think about alternate paths, invalid inputs, interrupted workflows, permission changes, session timeouts, browser behavior, network failures, and unexpected user actions. I also review production incidents and previous defects because they often highlight areas that deserve deeper exploration."
+
+------------------------------------------------------------------
+
+How do you document findings?
+During exploratory testing, I record detailed observations along with screenshots, logs, or videos whenever necessary. If I identify a confirmed issue, I log it as a defect with clear reproduction steps and supporting evidence. If I discover a scenario that wasn't previously covered but doesn't expose a defect, I convert it into a formal regression test case so it becomes part of future validation. If the scenario is repetitive or business-critical, I also recommend it as a candidate for automation to improve regression efficiency.
+
+------------------------------------------------------------------
+
+If the release is tomorrow and time is limited, what will you test first?
+When time is limited, I follow a risk-based testing approach rather than trying to execute every test case. I first identify the business-critical functionalities that have the highest customer and business impact, such as login, authentication, payment processing, order creation, or core workflows depending on the application. I then focus on the modules that have undergone recent code changes, integrations with external systems, and areas with a history of production defects. I also execute the automated smoke and critical regression suite to quickly validate the application's overall stability. My objective is to maximize confidence in the release by prioritizing the highest-risk functionality instead of aiming for maximum test execution.
+
+------------------------------------------------------------------
+What would you skip, and how would you communicate the risk?
+If time is limited, I would defer testing of low-risk functionality, cosmetic UI changes, rarely used features, or modules that have not been impacted by the current release, provided they have stable regression history. However, I would never skip testing without communicating it. I prepare a clear summary of what has been tested, what remains untested, the reason it could not be tested, the potential business impact, and the associated risk. I review this with the Product Owner, Development Lead, and Release Manager so they can make an informed release decision
+
+------------------------------------------------------------------
+
+How would you handle a high-risk bug when Product or Engineering wants to proceed with the release?
+My responsibility is to present the facts rather than make the release decision independently. I would explain the defect, its severity, customer impact, business impact, reproducibility, affected users, and whether there is a viable workaround. If releasing the defect could impact critical business functionality or customer experience, I would recommend delaying the release until it is resolved. If the business still decides to proceed because of timelines or other priorities, I would ensure the risk is clearly documented and formally accepted by the appropriate stakeholders. This ensures everyone understands the potential impact and the decision is made with full visibility.
+
+------------------------------------------------------------------
+
+How do you assess severity, priority, user impact, business impact, and workaround options?
+When assessing a defect, I evaluate multiple factors rather than relying on severity alone. I first determine the technical severity by understanding how much the functionality is affected—for example, whether the application crashes, data is lost, or a core business function fails. Next, I assess the business impact by identifying how many users are affected, whether revenue or regulatory compliance is impacted, and whether the defect affects a critical business process. I also consider the priority by discussing release timelines and business urgency with the Product Owner. Finally, I evaluate whether a practical workaround exists. If users can continue their work using an alternate approach, the business may decide to proceed while planning the fix for a future release. If there is no workaround for a business-critical issue, I recommend resolving it before release.
+
+------------------------------------------------------------------
+
+Would you ever recommend releasing with open defects?
+Yes, if the open defects are low risk, have minimal business impact, and an agreed workaround exists. However, I would not recommend releasing with unresolved high-severity defects that impact critical business functionality or customer data.
+
+------------------------------------------------------------------
+
+Did you Work with Product/Engineering to clarify requirements?
+Whenever a new user story is discussed, I review the acceptance criteria from a QA perspective and look for ambiguities, missing validations, business rules, integration points, and edge cases. If anything is unclear, I discuss it with the Product Owner, Business Analyst, and developers before implementation begins. My goal is to remove ambiguity early so that the team has a common understanding and we reduce defects during development.
+
+------------------------------------------------------------------
+
+Did you Raise quality concerns with evidence ?
+Whenever I raise a quality concern, I always support it with evidence rather than opinion. I provide screenshots, videos, logs, HAR files, API responses, SQL validation, and clear reproduction steps. If the issue has business impact, I explain which users are affected, how frequently it can occur, and the potential customer impact. This helps developers reproduce the issue quickly and enables stakeholders to make informed decisions.
+
+------------------------------------------------------------------
+
+Explain business or customer impact of a defect?
+One production issue that I'm particularly proud of involved a tax calculation defect in one of our Tax applications. During Stage testing, the tax calculation was working correctly, and after completing all validations, the release was deployed to Production.
+
+Shortly after deployment, users reported that the calculated tax values in Production were different from those validated in Stage.
+
+Instead of assuming it was an application defect, I started by reproducing the issue in Production using the exact same input values that I had previously tested in Stage. I confirmed that the discrepancy existed.
+
+Since the application logic hadn't changed, I suspected an environment or configuration issue. I extracted the relevant tax calculation data from the Stage database and requested the corresponding data from the Production database. After comparing both datasets, I identified that a configuration flag controlling the default calculation amount was set differently in Production.
+
+After the development team updated that configuration, I performed regression testing, confirmed that the tax calculations matched the expected results, and verified that the issue was completely resolved.
+
+This experience reinforced the importance of systematic root cause analysis, database validation, and close collaboration with development teams during production support.
+
+------------------------------------------------------------------
+
+Handled disagreement with developers?
+One situation that stands out involved an intermittent HTTP 502 error that I discovered while automating an enterprise application. The issue occurred only with certain user credentials and only on specific pages, making it difficult to reproduce consistently.
+
+When I initially reported the issue, the developers couldn't reproduce it because they were testing with their own accounts, which weren't affected. Instead of insisting that the issue existed, I continued investigating and gathered detailed evidence, including screenshots, the affected URLs, browser network logs, HTTP status codes, and the exact steps to reproduce the problem.
+
+Once I shared this information, the developers were able to reproduce the issue, identify the root cause, and implement a fix. After the fix, I performed regression testing to verify that the issue was resolved.
+
+This experience reinforced the importance of using evidence-based communication and collaborating with developers to solve problems rather than debating whether an issue exists.
+
+------------------------------------------------------------------
+
+Go / No-Go Release?
+Before release, I present the overall testing status, executed scope, open defects, residual risks, automation results, and any untested areas due to dependencies or time constraints. Based on this information, I recommend whether the release appears stable from a quality perspective. The final Go/No-Go decision is made collaboratively by Product, Engineering, Release Management, and business stakeholders
+
+------------------------------------------------------------------
+
+Mentoring Junior QAs?
+Yes. Although I haven't been in a formal people management role, I've regularly supported junior team members by helping them understand business flows, reviewing test cases, assisting with Playwright automation, SQL queries, API testing, and sharing best practices. I enjoy knowledge sharing because it strengthens the overall team and also helps me reinforce my own understanding.
